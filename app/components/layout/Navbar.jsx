@@ -3,12 +3,14 @@ import { Link, NavLink } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { site } from "../../config/site";
+import { useCart } from "../../context/CartContext";
 import { navLinks } from "../../config/navigation";
 
 const linkClass = ({ isActive }) =>
   `block py-3 text-sm hover:text-gold lg:py-1 ${isActive ? "text-gold" : "text-ivory"}`;
 
-export default function Navbar({ cartCount = 0 }) {
+export default function Navbar() {
+  const { count, openCart } = useCart();
   const [open, setOpen] = useState(false);
   const links = navLinks.map(({ to, label }) => (
     <li key={to}>
@@ -28,10 +30,10 @@ export default function Navbar({ cartCount = 0 }) {
           <Link to="/shop#search" aria-label="Search" className="p-2 text-ivory" onClick={() => setOpen(false)}>
             <Search size={22} />
           </Link>
-          <Link to="/cart" aria-label={`Cart, ${cartCount} items`} className="relative p-2 text-ivory">
+          <button type="button" aria-label={`Cart, ${count} items`} className="relative p-2 text-ivory" onClick={() => { setOpen(false); openCart(); }}>
             <ShoppingBag size={22} />
-            <span className="absolute right-0.5 top-1 rounded-full bg-gold px-1.5 text-xs font-semibold text-ink">{cartCount}</span>
-          </Link>
+            <motion.span key={count} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="absolute right-0 top-0 rounded-full bg-gold px-1.5 text-xs font-semibold text-ink">{count}</motion.span>
+          </button>
           <button type="button" className="p-2 text-ivory lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>

@@ -43,3 +43,8 @@
 .btn-gold { @apply bg-gold text-ink hover:brightness-110; }
 .btn-outline { @apply border border-current hover:bg-gold/15; }
 .btn:disabled { @apply cursor-not-allowed opacity-50; }
+
+/* Cart panel */
+.drawer { @apply fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-ink; }
+.drawer::backdrop { background: rgb(0 0 0 / 0.55); }
+html:has(dialog[open]) { overflow: hidden; }

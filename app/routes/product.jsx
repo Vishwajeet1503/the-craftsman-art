@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { Link, useParams } from "react-router";
 import ProductGallery from "../components/product/ProductGallery";
 import ProductGrid from "../components/product/ProductGrid";
-import QuantitySelector from "../components/product/QuantitySelector";
+import AddToCartForm from "../components/product/AddToCartForm";
 import EmptyState from "../components/ui/EmptyState";
 import { site } from "../config/site";
 import { getProduct, products } from "../data/products";
@@ -19,7 +18,6 @@ export function meta({ params }) {
 }
 
 function Details({ product }) {
-  const [quantity, setQuantity] = useState(1);
   const isSet = product.type === "set";
   const facts = [
     ["Product ID", product.id],
@@ -50,11 +48,7 @@ function Details({ product }) {
               </div>
             ))}
           </dl>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <QuantitySelector value={quantity} onChange={setQuantity} />
-            {/* The cart is built in Phase 6. */}
-            <button type="button" className="btn btn-primary" disabled>Add to Cart (soon)</button>
-          </div>
+          <AddToCartForm product={product} />
         </div>
       </div>
 

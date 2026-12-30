@@ -21,8 +21,12 @@ export default function ProductCard({ product }) {
       <p className="mt-auto pt-3 text-lg font-semibold text-emerald-brand">{formatPrice(price)}</p>
       <div className="mt-3 grid gap-2">
         <Link to={`/product/${id}`} className="btn btn-outline">View Details</Link>
-        {/* The cart is built in Phase 6. */}
-        <button type="button" className="btn btn-primary" disabled>Add to Cart (soon)</button>
+        {inStock ? (
+          // The phone model is needed first, so this opens the product page at that box.
+          <Link to={`/product/${id}#add`} className="btn btn-primary">Add to Cart</Link>
+        ) : (
+          <button type="button" className="btn btn-primary" disabled>Sold out</button>
+        )}
       </div>
     </motion.article>
   );

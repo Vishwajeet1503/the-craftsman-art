@@ -7,6 +7,7 @@ export default {
   prerender: [
     "/",
     "/shop",
+    "/cart",
     "/collections",
     ...collections.map((c) => `/collections/${c.slug}`),
     ...products.map((p) => `/product/${p.id}`),

@@ -6,5 +6,6 @@ export default [
   route("product/:id", "routes/product.jsx"),
   route("collections", "routes/collections.jsx"),
   route("collections/:slug", "routes/collection.jsx"),
+  route("cart", "routes/cart.jsx"),
   route("*", "routes/coming-soon.jsx"),
 ];
