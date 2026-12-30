@@ -4,6 +4,7 @@ import { useCart } from "../../context/CartContext";
 import { formatPrice } from "../../utils/price";
 import EmptyState from "../ui/EmptyState";
 import CartItem from "./CartItem";
+import WhatsAppCheckoutButton from "./WhatsAppCheckoutButton";
 
 // Used by both the slide-in panel and the cart page.
 export default function Cart() {
@@ -31,8 +32,7 @@ export default function Cart() {
       <p className="mt-4 flex justify-between text-xl font-semibold" aria-live="polite">
         <span>Total</span><span>{formatPrice(total)}</span>
       </p>
-      {/* WhatsApp checkout is built in Phase 7. */}
-      <button type="button" className="btn btn-primary mt-4 w-full" disabled>Place Order on WhatsApp (soon)</button>
+      <WhatsAppCheckoutButton />
     </>
   );
 }
