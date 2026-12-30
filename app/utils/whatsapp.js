@@ -33,3 +33,25 @@ export function orderMessage({ items, total }) {
     "Thank you!",
   ].join("\n\n");
 }
+
+export const themes = ["Vintage", "Floral", "Minimal", "Scrapbook", "Aesthetic", "Personalized Photo", "Custom Design", "Other"];
+
+export function customRequestMessage(form, imageCount = 0) {
+  const fields = [
+    ["Name", form.name],
+    ["WhatsApp Number", form.phone],
+    ["Phone Brand", form.brand],
+    ["Phone Model", form.model],
+    ["Design Theme", form.theme],
+    ["Colour Palette", form.colors],
+    ["Custom Text or Quote", form.quote],
+    ["Additional Instructions", form.notes],
+  ];
+  return [
+    "Hello! I would like a personalized phone cover.",
+    "*CUSTOMIZATION REQUEST*",
+    fields.filter(([, value]) => value?.trim()).map(([label, value]) => `- ${label}: ${value.trim()}`).join("\n"),
+    ...(imageCount ? [`I will attach my ${imageCount} reference image${imageCount > 1 ? "s" : ""} in this chat.`] : []),
+    "Please let me know the price and the next steps.\nThank you!",
+  ].join("\n\n");
+}
