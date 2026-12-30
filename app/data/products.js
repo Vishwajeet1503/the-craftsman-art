@@ -1,5 +1,6 @@
 // SAMPLE products with placeholder prices. Replace with your real items.
 // id: unique. type: "single" or "set". collections: slugs from collections.js.
+// keywords: optional extra search words.
 // images: the first one is the main photo. added: used for "Newest".
 const art = (name) => `/images/products/${name}.svg`;
 const anyModel = "Made for any phone model";
@@ -30,11 +31,11 @@ const set = (id, name, price, added, description, covers, extra = {}) => ({
 });
 
 export const products = [
-  single("CASE-001", "Vintage Letters Cover", 299, "vintage", "2026-10-02", "Old-paper layers with a wax-seal accent.", { featured: true }),
-  single("CASE-002", "Lavender Bloom Cover", 349, "floral", "2026-11-05", "Soft florals in lilac and rose.", { featured: true }),
-  single("CASE-003", "Quiet Leaf Cover", 279, "minimal", "2026-11-20", "A single botanical line on warm cream.", { featured: true }),
-  single("CASE-004", "Torn Page Cover", 329, "scrapbook", "2026-12-08", "Torn paper, tape and a pressed bloom."),
-  single("CASE-005", "Wax Seal Edition", 449, "vintage", "2026-12-18", "A small-run vintage design.", { collections: ["vintage", "limited-edition"], inStock: false }),
+  single("CASE-001", "Vintage Letters Cover", 299, "vintage", "2026-10-02", "Old-paper layers with a wax-seal accent.", { keywords: ["retro", "letters", "stamp"], featured: true }),
+  single("CASE-002", "Lavender Bloom Cover", 349, "floral", "2026-11-05", "Soft florals in lilac and rose.", { keywords: ["flower", "purple", "botanical"], featured: true }),
+  single("CASE-003", "Quiet Leaf Cover", 279, "minimal", "2026-11-20", "A single botanical line on warm cream.", { keywords: ["leaf", "simple", "botanical"], featured: true }),
+  single("CASE-004", "Torn Page Cover", 329, "scrapbook", "2026-12-08", "Torn paper, tape and a pressed bloom.", { keywords: ["collage", "journal"] }),
+  single("CASE-005", "Wax Seal Edition", 449, "vintage", "2026-12-18", "A small-run vintage design.", { keywords: ["retro", "seal"], collections: ["vintage", "limited-edition"], inStock: false }),
   set("SET-001", "Memory Journal Set", 799, "2026-12-01", "Three scrapbook-style covers, each one different.", [
     ["Journal Page", "scrapbook", "Torn kraft paper with a taped note."],
     ["Pressed Petals", "floral", "Lilac and rose flowers."],

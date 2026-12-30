@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { site } from "../../config/site";
 import { navLinks } from "../../config/navigation";
 
@@ -21,15 +21,18 @@ export default function Navbar({ cartCount = 0 }) {
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/images/brand/logo.png" alt="" width="48" height="48" />
-          <span className="font-serif text-xl text-gold">{site.name}</span>
+          <span className="font-serif text-lg text-gold sm:text-xl">{site.name}</span>
         </Link>
         <ul className="hidden gap-5 lg:flex">{links}</ul>
         <div className="flex items-center">
-          <Link to="/cart" aria-label={`Cart, ${cartCount} items`} className="relative p-3 text-ivory">
+          <Link to="/shop#search" aria-label="Search" className="p-2 text-ivory" onClick={() => setOpen(false)}>
+            <Search size={22} />
+          </Link>
+          <Link to="/cart" aria-label={`Cart, ${cartCount} items`} className="relative p-2 text-ivory">
             <ShoppingBag size={22} />
             <span className="absolute right-0.5 top-1 rounded-full bg-gold px-1.5 text-xs font-semibold text-ink">{cartCount}</span>
           </Link>
-          <button type="button" className="p-3 text-ivory lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className="p-2 text-ivory lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
