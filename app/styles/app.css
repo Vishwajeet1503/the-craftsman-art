@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Draft brand colours; finalised with the design system in Phase 3. */
+@theme {
+  --color-emerald-brand: #0f4d25;
+  --color-gold: #d4b060;
+  --color-ivory: #faf6ec;
+  --color-night: #000000;
+  --color-ink: #22251f;
+}
+
+h1 {
+  font-family: Georgia, serif;
+}
