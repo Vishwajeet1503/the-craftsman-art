@@ -8,5 +8,7 @@ export default [
   route("collections/:slug", "routes/collection.jsx"),
   route("cart", "routes/cart.jsx"),
   route("customize", "routes/customize.jsx"),
-  route("*", "routes/coming-soon.jsx"),
+  route("about", "routes/about.jsx"),
+  route("contact", "routes/contact.jsx"),
+  route("*", "routes/not-found.jsx"),
 ];

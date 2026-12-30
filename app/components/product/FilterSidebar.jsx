@@ -13,7 +13,7 @@ function Select({ label, value, onChange, options }) {
 
 export default function FilterSidebar({ filters, onChange, onClear }) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       <Select label="Category" value={filters.category} onChange={(v) => onChange("category", v)}
         options={[["", "All categories"], ...collections.map((c) => [c.slug, c.name])]} />
       <Select label="Type" value={filters.type} onChange={(v) => onChange("type", v)}

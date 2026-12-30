@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
         {!inStock && <span className="absolute left-2 top-2 bg-night px-2 py-1 text-xs font-semibold text-ivory">Sold out</span>}
       </div>
       <p className="mt-3 text-xs tracking-widest">{id}</p>
-      <h3 className="text-2xl">{name}</h3>
+      <h3 className="text-xl">{name}</h3>
       <p className="mt-1 text-sm">{description}</p>
       <p className="mt-1 text-xs italic">{models}</p>
       <p className="mt-auto pt-3 text-lg font-semibold text-emerald-brand">{formatPrice(price)}</p>

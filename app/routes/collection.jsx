@@ -24,6 +24,7 @@ export default function Collection() {
       <Link to="/collections" className="text-sm underline">All collections</Link>
       <h1 className="mt-4 text-5xl">{collection?.name ?? "Collection not found"}</h1>
       <p className="mt-2 mb-8">{collection?.note}</p>
+      <h2 className="sr-only">Products</h2>
       {items.length ? (
         <ProductGrid key={collection.slug} products={items} />
       ) : (

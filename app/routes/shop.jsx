@@ -40,10 +40,12 @@ export default function Shop() {
       <h1 className="text-5xl">Shop</h1>
       <div className="mt-5 max-w-xl"><SearchBar value={query} onChange={(v) => change("q", v)} /></div>
       <p className="mt-3 text-sm" aria-live="polite">{results.length} {results.length === 1 ? "item" : "items"}</p>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[220px_1fr]">
+      {/* Filters sit above the products, leaving room for four cards in a row. */}
+      <div className="mt-6 space-y-8">
         <aside aria-label="Filters"><FilterSidebar filters={filters} onChange={change} onClear={clear} /></aside>
+        <h2 className="sr-only">Products</h2>
         {results.length ? (
-          <ProductGrid products={results} columns="sm:grid-cols-2 xl:grid-cols-3" />
+          <ProductGrid products={results} columns="sm:grid-cols-2 md:grid-cols-4" />
         ) : (
           <EmptyState title="Nothing matches yet" message={query.trim() ? `No covers found for "${query.trim()}". Try another word or remove a filter.` : "Try removing a filter."}>
             <button type="button" className="btn btn-primary" onClick={clear}>Clear search and filters</button>

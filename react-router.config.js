@@ -8,6 +8,8 @@ export default {
     "/",
     "/shop",
     "/cart",
+    "/about",
+    "/contact",
     "/customize",
     "/collections",
     ...collections.map((c) => `/collections/${c.slug}`),

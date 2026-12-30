@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { MotionConfig } from "motion/react";
 import CartDrawer from "./components/cart/CartDrawer";
 import { CartProvider } from "./context/CartContext";
@@ -26,13 +26,18 @@ export function Layout({ children }) {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     // Motion follows the visitor's "reduce motion" setting.
     <MotionConfig reducedMotion="user">
       <CartProvider>
         <Navbar />
         <main>
-          <Outlet />
+          {/* A new key replays the fade on every page change. */}
+          <div key={pathname} className="rise">
+            <Outlet />
+          </div>
         </main>
         <Footer />
         <CartDrawer />

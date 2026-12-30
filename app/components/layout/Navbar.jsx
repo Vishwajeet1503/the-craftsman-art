@@ -20,10 +20,10 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold/40 bg-night">
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <img src="/images/brand/logo.png" alt="" width="48" height="48" />
-          <span className="font-serif text-lg text-gold sm:text-xl">{site.name}</span>
+          <img src="/images/brand/logo.png" alt="" width="48" height="48" className="size-10 sm:size-12" />
+          <span className="whitespace-nowrap font-serif text-[0.95rem] text-gold min-[375px]:text-lg sm:text-xl">{site.name}</span>
         </Link>
         <ul className="hidden gap-5 lg:flex">{links}</ul>
         <div className="flex items-center">
