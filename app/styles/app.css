@@ -1,14 +1,45 @@
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
 @import "tailwindcss";
 
-/* Draft brand colours; finalised with the design system in Phase 3. */
+/* Brand colours, taken from the logo. Change them here only. */
 @theme {
   --color-emerald-brand: #0f4d25;
+  --color-emerald-deep: #0a361a;
   --color-gold: #d4b060;
   --color-ivory: #faf6ec;
+  --color-paper: #f2ead8;
   --color-night: #000000;
   --color-ink: #22251f;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
-h1 {
-  font-family: Georgia, serif;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-serif font-semibold; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Faint paper grain and the double border from the shield. */
+.paper {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgb(34 37 31 / 0.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.frame { border: 1px solid var(--color-gold); outline: 1px solid var(--color-gold); outline-offset: -6px; }
+
+.btn { @apply inline-flex min-h-11 items-center justify-center rounded-sm px-5 text-sm font-semibold transition; }
+.btn-primary { @apply bg-emerald-brand text-ivory hover:bg-emerald-deep; }
+.btn-gold { @apply bg-gold text-ink hover:brightness-110; }
+.btn-outline { @apply border border-current hover:bg-gold/15; }
+.btn:disabled { @apply cursor-not-allowed opacity-50; }

@@ -11,6 +11,8 @@
     "preview": "vite preview --outDir build/client"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/inter": "^6.0.2",
     "@react-router/node": "^8.5.5",
     "isbot": "^5.2.11",
     "lucide-react": "^1.97.0",

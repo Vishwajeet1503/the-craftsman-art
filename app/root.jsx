@@ -1,4 +1,7 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { MotionConfig } from "motion/react";
+import Footer from "./components/layout/Footer";
+import Navbar from "./components/layout/Navbar";
 import "./styles/app.css";
 
 export function Layout({ children }) {
@@ -21,5 +24,14 @@ export function Layout({ children }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    // Motion follows the visitor's "reduce motion" setting.
+    <MotionConfig reducedMotion="user">
+      <Navbar />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </MotionConfig>
+  );
 }

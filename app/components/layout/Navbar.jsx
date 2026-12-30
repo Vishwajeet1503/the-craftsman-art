@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { site } from "../../config/site";
+import { navLinks } from "../../config/navigation";
+
+const linkClass = ({ isActive }) =>
+  `block py-3 text-sm hover:text-gold lg:py-1 ${isActive ? "text-gold" : "text-ivory"}`;
+
+export default function Navbar({ cartCount = 0 }) {
+  const [open, setOpen] = useState(false);
+  const links = navLinks.map(({ to, label }) => (
+    <li key={to}>
+      <NavLink to={to} className={linkClass} onClick={() => setOpen(false)}>{label}</NavLink>
+    </li>
+  ));
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-gold/40 bg-night">
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+          <img src="/images/brand/logo.png" alt="" width="48" height="48" />
+          <span className="font-serif text-xl text-gold">{site.name}</span>
+        </Link>
+        <ul className="hidden gap-5 lg:flex">{links}</ul>
+        <div className="flex items-center">
+          <Link to="/cart" aria-label={`Cart, ${cartCount} items`} className="relative p-3 text-ivory">
+            <ShoppingBag size={22} />
+            <span className="absolute right-0.5 top-1 rounded-full bg-gold px-1.5 text-xs font-semibold text-ink">{cartCount}</span>
+          </Link>
+          <button type="button" className="p-3 text-ivory lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            className="overflow-hidden px-4 lg:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+          >
+            {links}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
