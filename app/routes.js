@@ -2,5 +2,9 @@ import { index, route } from "@react-router/dev/routes";
 
 export default [
   index("routes/home.jsx"),
+  route("shop", "routes/shop.jsx"),
+  route("product/:id", "routes/product.jsx"),
+  route("collections", "routes/collections.jsx"),
+  route("collections/:slug", "routes/collection.jsx"),
   route("*", "routes/coming-soon.jsx"),
 ];

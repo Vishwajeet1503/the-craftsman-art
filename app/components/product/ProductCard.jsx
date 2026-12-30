@@ -3,15 +3,16 @@ import { motion } from "motion/react";
 import { formatPrice } from "../../utils/price";
 
 export default function ProductCard({ product }) {
-  const { id, name, price, image, description, models, type, coversIncluded } = product;
+  const { id, name, price, images, description, models, type, covers, inStock } = product;
 
   return (
     <motion.article whileHover={{ y: -6 }} className="group flex flex-col border border-gold/50 bg-white p-3 shadow-sm">
       <div className="relative overflow-hidden">
-        <img src={image} alt={`${name}, sample artwork`} width="340" height="500" loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />
+        <img src={images[0]} alt={`${name}, sample artwork`} width="340" height="500" loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />
         {type === "set" && (
-          <span className="absolute right-2 top-2 bg-emerald-brand px-2 py-1 text-xs font-semibold text-ivory">Set of {coversIncluded}</span>
+          <span className="absolute right-2 top-2 bg-emerald-brand px-2 py-1 text-xs font-semibold text-ivory">Set of {covers.length}</span>
         )}
+        {!inStock && <span className="absolute left-2 top-2 bg-night px-2 py-1 text-xs font-semibold text-ivory">Sold out</span>}
       </div>
       <p className="mt-3 text-xs tracking-widest">{id}</p>
       <h3 className="text-2xl">{name}</h3>
